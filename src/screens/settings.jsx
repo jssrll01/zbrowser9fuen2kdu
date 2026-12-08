@@ -44,12 +44,12 @@ const PAGES = {
     nav('you', 'You and Google', 'person', (s) => s.profileName || 'Guest'), nav('gservices', 'Google services', 'shield'), hdr('Basics'),
     nav('engine', 'Search engine', 'search', (s) => (ENGINES[s.searchEngine] || ENGINES.google).name),
     nav('addressbar', 'Address bar', 'tune', (s) => (s.addressBar === 'top' ? 'Top' : 'Bottom')),
-    nav('privacy', 'Privacy and security', 'lock'), nav('safety', 'Safety check', 'check'), nav('defbrowser', 'Default browser', 'chrome'),
+    nav('privacy', 'Privacy and security', 'lock'), nav('safety', 'Safety check', 'check'), nav('defbrowser', 'Default browser', 'globe'),
     nav('autofill', 'Autofill and passwords', 'edit'), nav('tabs', 'Tabs and tab groups', 'tabsGrid'),
     nav('homepage', 'Homepage', 'home', (s) => (s.homepage ? 'On' : 'Off')), nav('notif', 'Notifications', 'bell'), nav('appearance', 'Appearance', 'palette'),
     hdr('Advanced'),
     nav('access', 'Accessibility', 'access', (s) => s.textScale + '% text scaling'), nav('sites', 'Site settings', 'globe'),
-    nav('langs', 'Languages', 'text', (s) => s.language), nav('dl', 'Downloads', 'download'), nav('about', 'About Chrome', 'info')
+    nav('langs', 'Languages', 'text', (s) => s.language), nav('dl', 'Downloads', 'download')
   ] },
   gservices: { title: 'Google services', items: [
     sw('autocomplete', 'Autocomplete searches and URLs', true, 'Uses your history to suggest as you type'),
@@ -78,7 +78,7 @@ const PAGES = {
   ] },
   defbrowser: { title: 'Default browser', items: [
     info('Make ZBrowser your default browser so links from other apps open here.'),
-    act('Set as default browser', 'Choose ZBrowser in Android’s Default apps', () => toast('Android Settings → Apps → Default apps → Browser app'), 'chrome')
+    act('Set as default browser', 'Choose ZBrowser in Android’s Default apps', () => toast('Android Settings → Apps → Default apps → Browser app'), 'globe')
   ] },
   autofill: { title: 'Autofill and passwords', items: [
     info('Everything is stored on this device only.'),
@@ -111,7 +111,7 @@ const PAGES = {
     act('Downloads', 'See files you have downloaded', () => go('downloads'), 'download'), info('Files are saved to the Downloads folder on your device.')
   ] }
 };
-const TITLES = { you: 'You and Google', engine: 'Search engine', addressbar: 'Address bar', safety: 'Safety check', homepage: 'Homepage', access: 'Accessibility', allsites: 'All sites', about: 'About Chrome' };
+const TITLES = { you: 'You and Google', engine: 'Search engine', addressbar: 'Address bar', safety: 'Safety check', homepage: 'Homepage', access: 'Accessibility', allsites: 'All sites' };
 
 function Item({ it, st, push }) {
   if (it.k === 'hdr') return <div className="sh">{it.title}</div>;
@@ -247,7 +247,7 @@ function About() {
       {R('Application version', 'ZBrowser 1.0.0')}{R('WebView version', i.webview)}{R('Android version', i.android)}{R('Device', i.model)}{R('Build', i.build)}
       <div className="sh">Legal</div>
       {A('Terms of Service', 'https://policies.google.com/terms')}{A('Privacy Policy', 'https://policies.google.com/privacy')}{A('Source code', 'https://github.com/jssrll01/zbrowser')}
-      <div className="sinfo">ZBrowser is an independent browser built on Android System WebView. Chrome and Google are trademarks of Google LLC.</div>
+      <div className="sinfo">ZBrowser is an independent browser built on Android System WebView.</div>
     </div>
   );
 }

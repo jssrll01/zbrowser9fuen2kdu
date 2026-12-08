@@ -60,7 +60,7 @@ export const Ntp = memo(function Ntp({ tab }) {
   if (tab.incognito) {
     return (
       <div className="ntp incog">
-        <Icon name="chrome" size={64} />
+        <Icon name="globe" size={64} />
         <h2>You’ve gone Incognito</h2>
         <p>Others who use this device won’t see your activity, so you can browse more privately. This won’t change how data is collected by websites you visit and the services they use.</p>
         <p>ZBrowser won’t save your browsing history, cookies and site data, or information entered in forms. Your activity might still be visible to websites you visit, your employer or school, and your internet service provider.</p>
