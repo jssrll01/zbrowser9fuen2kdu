@@ -1,0 +1,20 @@
+:root{--sat:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));--sab:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
+html,body,#root{height:100%}
+body{font:14px/1.35 "Google Sans Text","Google Sans",Roboto,system-ui,sans-serif;background:var(--bg);color:var(--on);overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+input,textarea{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+svg{display:block;fill:currentColor}
+#root{position:relative;overflow:hidden}
+.rip{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;background:var(--rip);pointer-events:none;animation:ripple .28s ease-out forwards}
+@keyframes ripple{from{transform:scale(0);opacity:.9}to{transform:scale(1);opacity:0}}
+.press{transition:transform .12s}
+.press:active{transform:scale(.95)}
+@keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pscale{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@keyframes tf{from{opacity:.55}to{opacity:1}}
+.themefade #root{animation:tf .2s ease-out}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}

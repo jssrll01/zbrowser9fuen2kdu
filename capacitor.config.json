@@ -1,0 +1,9 @@
+{
+  "appId": "com.zbrowser.app",
+  "appName": "ZBrowser",
+  "webDir": "dist",
+  "backgroundColor": "#f9f9f9",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": true, "adjustMarginsForEdgeToEdge": "auto" },
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}
