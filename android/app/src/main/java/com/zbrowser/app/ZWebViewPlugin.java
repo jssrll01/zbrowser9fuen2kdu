@@ -523,7 +523,7 @@ public class ZWebViewPlugin extends Plugin {
     public void findInPage(final PluginCall call) {
         final Tab t = tabs.get(call.getString("tabId"));
         final String q = call.getString("query", "");
-        final boolean hasNext = call.hasOption("next");
+        final boolean hasNext = call.getData().has("next");
         final boolean next = call.getBoolean("next", true);
         ui(() -> {
             if (t != null) {
